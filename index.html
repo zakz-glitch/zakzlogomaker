@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logo Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a192f 0%, #0d1b36 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Efek cahaya dan blur */
+        .light-effect {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.15) 0%, rgba(255, 215, 0, 0) 70%);
+            border-radius: 50%;
+            filter: blur(15px);
+            z-index: -1;
+            animation: pulse 8s infinite alternate;
+        }
+
+        .light-effect:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            width: 400px;
+            height: 400px;
+        }
+
+        .light-effect:nth-child(2) {
+            bottom: 5%;
+            right: 15%;
+            background: radial-gradient(circle, rgba(30, 144, 255, 0.1) 0%, rgba(30, 144, 255, 0) 70%);
+            width: 350px;
+            height: 350px;
+        }
+
+        .light-effect:nth-child(3) {
+            top: 40%;
+            right: 30%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, rgba(255, 215, 0, 0) 70%);
+            width: 250px;
+            height: 250px;
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 0.5;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.8;
+                transform: scale(1.1);
+            }
+            100% {
+                opacity: 0.6;
+                transform: scale(0.9);
+            }
+        }
+
+        .container {
+            background: rgba(13, 27, 54, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #ffd700;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .subtitle {
+            color: #a0aec0;
+            font-size: 1rem;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ffd700;
+            font-weight: 500;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #ffd700;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        input[type="text"]::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ffd700 0%, #ffb700 100%);
+            color: #0a192f;
+            border: none;
+            padding: 14px 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .result-container {
+            margin-top: 30px;
+            text-align: center;
+            display: none;
+        }
+
+        .logo-preview {
+            max-width: 100%;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #1e90ff 0%, #0066cc 100%);
+            color: white;
+            font-weight: 600;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+            margin-top: 15px;
+            box-shadow: 0 4px 15px rgba(30, 144, 255, 0.3);
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 144, 255, 0.4);
+        }
+
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #a0aec0;
+            font-size: 0.9rem;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .loading-spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid #ffd700;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Efek cahaya -->
+    <div class="light-effect"></div>
+    <div class="light-effect"></div>
+    <div class="light-effect"></div>
+
+    <div class="container">
+        <header>
+            <h1>Welcome To Logo Generator</h1>
+            <p class="subtitle">Create By ©ZAKZ</p>
+        </header>
+
+        <main>
+            <div class="input-group">
+                <label for="logoText">Masukkan Nama Logo Anda</label>
+                <input type="text" id="logoText" placeholder="Nama logo Anda">
+            </div>
+
+            <button class="btn" id="generateBtn">Create Logo</button>
+
+            <div class="loading" id="loading">
+                <div class="loading-spinner"></div>
+                <p>Generating your logo...</p>
+            </div>
+
+            <div class="result-container" id="resultContainer">
+                <h2>Hasil Logo Anda</h2>
+                <img id="logoPreview" class="logo-preview" alt="Logo preview">
+                <a href="#" class="download-btn" id="downloadBtn" download="logo.png">
+                    Download Logo
+                </a>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2025 ZAKZ. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const generateBtn = document.getElementById('generateBtn');
+            const logoText = document.getElementById('logoText');
+            const logoPreview = document.getElementById('logoPreview');
+            const resultContainer = document.getElementById('resultContainer');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const loading = document.getElementById('loading');
+
+            generateBtn.addEventListener('click', function() {
+                const text = logoText.value.trim();
+                
+                if (text === '') {
+                    alert('Silakan masukkan teks untuk logo Anda');
+                    return;
+                }
+                
+                // Encode teks untuk URL
+                const encodedText = encodeURIComponent(text);
+                const apiUrl = `https://api.sxtream.xyz/maker/logomaker?text=${encodedText}`;
+                
+                // Tampilkan loading
+                loading.style.display = 'block';
+                resultContainer.style.display = 'none';
+                
+                // Fetch gambar dari API
+                fetch(apiUrl)
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Network response was not ok');
+                        }
+                        return response.blob();
+                    })
+                    .then(blob => {
+                        const imageUrl = URL.createObjectURL(blob);
+                        logoPreview.src = imageUrl;
+                        
+                        // Setel URL unduh
+                        downloadBtn.href = imageUrl;
+                        
+                        // Sembunyikan loading, tampilkan hasil
+                        loading.style.display = 'none';
+                        resultContainer.style.display = 'block';
+                    })
+                    .catch(error => {
+                        console.error('Error fetching logo:', error);
+                        loading.style.display = 'none';
+                        alert('Gagal membuat logo. Silakan coba lagi.');
+                    });
+            });
+
+            // Handler untuk mengunduh gambar
+            downloadBtn.addEventListener('click', function(e) {
+                // Nama file untuk unduhan
+                const text = logoText.value.trim() || 'logo';
+                this.download = `${text}.png`;
+            });
+        });
+    </script>
+</body>
+</html>
